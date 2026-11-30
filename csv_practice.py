@@ -1,6 +1,9 @@
 #ISM2411 Lab 12. Read a Sales CSV and Write a Cleaned Report
 #Mohith Gudipati
 
+#Reflection:
+#1. Lab 12 has taught me that python is able to read a file, calculate total value, filter each row, and be able to make a new file in the same cohesive script. I can run the same script on a different file very fast so it is not like Excel where I need to repeat the same steps. I think Excel is better for charts and small datasets but Python is supreme in big files and repetitive tasks.
+#2. A good example of a business using this would be a sales log that is tracked daily. This log will add a new lie of code each day with the date of that day and the total sales of that day. Append is the right tool because it saves your old lines of code and adds all your new lines to the end of your file.
 import csv
 from datetime import datetime
 
