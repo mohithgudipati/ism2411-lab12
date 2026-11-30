@@ -44,3 +44,45 @@ with open(SALES_PATH, "r") as f:
         total_revenue += total
         print(f"{product}: {qty} units × ${price:.2f} = ${total:.2f}")
 print(f"Total revenue: ${total_revenue:,.2f}")
+
+
+#Exercise 5: Filter (total > $100) and write data/cleaned.csv
+print("\n=== Exercise 5: Filter and write ===")
+all_rows = 0
+high_value = []
+with open(SALES_PATH, "r") as f:
+    reader = csv.reader(f)
+    next(reader)
+    for row in reader:
+        all_rows += 1
+        product, price_str, qty_str = row
+        price = float(price_str)
+        qty = int(qty_str)
+        total = price * qty
+        if total > 100:
+            high_value.append([product, price, qty, f"{total:.2f}"])
+
+with open(CLEANED_PATH, "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Product", "Price", "Qty", "Total"])
+    writer.writerows(high_value)
+
+print(f"Wrote {len(high_value)} rows to {CLEANED_PATH} (original had {all_rows} rows)")
+
+#Exercise 6: csv.DictReader
+# Comparison: the csv.reader gives us each row as a list, which makes it very easy when our file is small and the column are not shifting.
+# csv.DictReader lets us acess the indivudal columns by their given name like for example row["price"]. This makes it so it easier to read even when the columns are shifting around.
+
+print("\n=== Exercise 6: DictReader ===")
+dict_total = 0.0
+with open(SALES_PATH, "r") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        product = row["product"]
+        price = float(row["price"])
+        qty = int(row["quantity"])
+        total = price * qty
+        dict_total += total
+        print(f"{product}: {qty} units × ${price:.2f} = ${total:.2f}")
+print(f"Total revenue (DictReader): ${dict_total:,.2f}")
+print("Matches Exercise 4:", round(dict_total, 2) == round(total_revenue, 2))
