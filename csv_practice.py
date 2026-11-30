@@ -86,3 +86,23 @@ with open(SALES_PATH, "r") as f:
         print(f"{product}: {qty} units × ${price:.2f} = ${total:.2f}")
 print(f"Total revenue (DictReader): ${dict_total:,.2f}")
 print("Matches Exercise 4:", round(dict_total, 2) == round(total_revenue, 2))
+
+
+#Exercise 7: Sales summary by product
+print("\n=== Exercise 7: Summary by product ===")
+summary = {}
+with open(SALES_PATH, "r") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        revenue = float(row["price"]) * int(row["quantity"])
+        summary[row["product"]] = summary.get(row["product"], 0) + revenue
+
+for product in sorted(summary):
+    print(f"{product}: ${summary[product]:,.2f}")
+
+#Exercise 8: Append mode log
+print("\n=== Exercise 8: Run log ===")
+timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+with open(LOG_PATH, "a") as f:
+    f.write(f"{timestamp} - total revenue: ${total_revenue:,.2f}\n")
+print(f"Appended a line to {LOG_PATH}")
